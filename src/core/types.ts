@@ -1,9 +1,10 @@
 // src/core/types.ts
-import { Result } from '../types/result';
+import { z } from 'zod';
 
-export interface RequestConfig extends RequestInit {
+export interface RequestConfig<T = any> extends RequestInit {
   params?: Record<string, string | number>;
   timeout?: number;
+  schema?: z.ZodSchema<T>; // Dodajemy opcjonalny schemat Zod
 }
 
 /**
