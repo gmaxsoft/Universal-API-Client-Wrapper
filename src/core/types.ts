@@ -1,10 +1,13 @@
 // src/core/types.ts
 import { z } from 'zod';
 
+/**
+ * Rozszerzamy standardowy RequestInit o nasze specyficzne pola.
+ */
 export interface RequestConfig<T = any> extends RequestInit {
   params?: Record<string, string | number>;
   timeout?: number;
-  schema?: z.ZodSchema<T>; // Dodajemy opcjonalny schemat Zod
+  schema?: z.ZodSchema<T>;
 }
 
 /**
