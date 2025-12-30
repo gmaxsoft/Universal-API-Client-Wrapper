@@ -162,7 +162,7 @@ export class ApiClient {
     const message = error.message.toLowerCase();
     return (
       message.includes('timeout') ||
-      message.includes('http 5') ||
+      (message.includes('http') && message.includes('5')) ||
       error instanceof TypeError // Błąd sieciowy
     );
   }
