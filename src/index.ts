@@ -49,16 +49,6 @@ async function runDemo() {
         timeout: 5000 // Własny timeout dla tego konkretnego zapytania
     });
     
-    /* Przykład z retry (odkomentuj aby przetestować)
-    const result = await client.get('/data', {
-        retry: {
-            attempts: 3,
-            delay: 1000,
-            shouldRetry: (err) => err.message.includes('503') // Ponawiaj tylko jeśli serwer jest przeciążony
-        }
-    });
-    */
-
     // Obsługa Result Pattern
     if (result.success) {
         // Tutaj TypeScript dokładnie wie, że data to Todo (id, title itd.)
@@ -75,6 +65,19 @@ async function runDemo() {
     const validationTest = await client.get('/todos/2', { schema: WrongSchema });
     if (!validationTest.success) {
         console.log('✅ Złapano błąd walidacji zgodnie z oczekiwaniami!');
+    }
+
+    // Przykład z retry (symulacja błędu wymagającego ponowienia poprzez nieprawidłowy URL)
+    console.log('\n--- Przykład z retry (nieprawidłowy URL) ---');
+    const retryClient = new ApiClient({
+        baseUrl: 'https://invalid-url-that-will-fail.example.com'
+    });
+    const retryResult = await retryClient.get('/test', {
+        timeout: 2000,
+        retry: { attempts: 2, delay: 500 } // 2 próby retry z opóźnieniem 0.5s
+    });
+    if (!retryResult.success) {
+        console.log('✅ Retry wykonane – błąd sieciowy:', retryResult.error.message);
     }
 }
 
