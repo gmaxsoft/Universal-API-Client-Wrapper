@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  test:
+    name: Testy i weryfikacja
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+      - name: Pobieranie kodu źródłowego
+        uses: actions/checkout@v4
+
+      - name: Konfiguracja Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Instalacja zależności
+        run: npm ci
+
+      - name: Weryfikacja typów TypeScript
+        run: npx tsc --noEmit
+
+      - name: Uruchamianie testów
+        run: npm test -- --run
+
+      - name: Weryfikacja formatowania kodu (Prettier)
+        run: npx prettier --check "src/**/*.{ts,tsx}" || true
